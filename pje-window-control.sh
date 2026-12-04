@@ -60,7 +60,7 @@ minimize() {
   id="$(jq -r '.workspace.id // 0' <<<"$window")"
   [ "$workspace" = "$SPECIAL_WORKSPACE" ] || write_state "$address" "$id" "minimizado"
   hyprctl dispatch "hl.dsp.window.move({ window = \"address:$address\", workspace = \"$SPECIAL_WORKSPACE\", follow = false })" >/dev/null 2>&1 || true
-  hyprctl dispatch "hl.dsp.focus({ workspace = \"$id\" })" >/dev/null 2>&1 || true
+  # Não forçar foco no workspace original ao minimizar para não roubar o foco do usuário
   printf 'minimizado\n'
 }
 
